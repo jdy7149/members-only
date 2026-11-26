@@ -1,0 +1,35 @@
+{
+  "name": "members-only",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
+    "dev": "node --env-file=.env.local app.js",
+    "fmt": "npx prettier --write"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jdy7149/members-only.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jdy7149/members-only/issues"
+  },
+  "homepage": "https://github.com/jdy7149/members-only#readme",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}
