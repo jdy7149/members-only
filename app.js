@@ -1,4 +1,7 @@
 const path = require('node:path');
+const express = require('express');
+const session = require('express-session');
+const passport = require('./utils/passport');
 
 const indexRouter = require('./routes/index');
 const signupRouter = require('./routes/signup');
@@ -25,6 +28,8 @@ app.use(
     saveUninitialized: false,
   }),
 );
+
+app.use(passport.session());
 
 // Set routers
 app.use('/', indexRouter);
