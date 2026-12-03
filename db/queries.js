@@ -69,6 +69,7 @@ async function updateUserAsAdmin(id) {
     `UPDATE users
         SET is_admin = TRUE
       WHERE id = $1
+        AND is_member = TRUE
       RETURNING ${userFields}`,
     [id],
   );
