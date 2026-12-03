@@ -45,4 +45,14 @@ const validateSignup = [
     .hide(),
 ];
 
-module.exports = { validateSignup };
+const validateMessage = [
+  body('title')
+    .trim()
+    .notEmpty()
+    .withMessage('Title is required.')
+    .isLength({ max: 255 })
+    .withMessage('Title must be at most 255 characters.'),
+  body('content').trim().notEmpty().withMessage('Message content is required.'),
+];
+
+module.exports = { validateSignup, validateMessage };
