@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Messages</title>
+  </head>
+  <body>
+    <main>
+      <h1>Messages</h1>
+      <% if (currentUser) { %>
+      <p><a href="/messages/create">Write a message</a></p>
+      <% } %>
+      <% if (messages.length === 0) { %>
+      <p>No messages yet.</p>
+      <% } else { %>
+      <ul>
+        <% for (const message of messages) { %>
+        <li><a href="/messages/<%= message.id %>"><%= message.title %></a></li>
+        <% } %>
+      </ul>
+      <% } %>
+    </main>
+  </body>
+</html>

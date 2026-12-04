@@ -1,3 +1,8 @@
 const { Router } = require('express');
+const { messageListGet } = require('../controllers/message');
 
-module.exports = Router();
+const router = Router();
+
+router.get('/', messageListGet);
+
+module.exports = router;

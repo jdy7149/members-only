@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title %></title>
+  </head>
+  <body>
+    <main>
+      <h1><%= title %></h1>
+      <% if (error) { %>
+      <p role="alert"><%= error %></p>
+      <% } %>
+      <form method="post" action="/join/<%= role %>">
+        <label for="code">Join code</label>
+        <input id="code" name="code" type="password" autocomplete="off" required />
+        <button type="submit">Submit</button>
+      </form>
+    </main>
+  </body>
+</html>

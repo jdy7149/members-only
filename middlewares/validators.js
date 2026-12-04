@@ -50,12 +50,21 @@ const validateMessage = [
     .optional()
     .isInt(),
   body('title')
+    .isString()
+    .withMessage('Enter a single title.')
+    .bail()
     .trim()
     .notEmpty()
     .withMessage('Title is required.')
     .isLength({ max: 255 })
     .withMessage('Title must be at most 255 characters.'),
-  body('content').trim().notEmpty().withMessage('Message content is required.'),
+  body('content')
+    .isString()
+    .withMessage('Enter a single message.')
+    .bail()
+    .trim()
+    .notEmpty()
+    .withMessage('Message content is required.'),
 ];
 
 module.exports = { validateSignup, validateMessage };

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Write a message</title>
+  </head>
+  <body>
+    <main>
+      <p><a href="/">Back to messages</a></p>
+      <h1>Write a message</h1>
+      <% if (typeof errors !== 'undefined') { %>
+      <ul role="alert">
+        <% for (const error of errors) { %>
+        <li><%= error.msg %></li>
+        <% } %>
+      </ul>
+      <% } %>
+      <form method="post" action="/messages/create">
+        <p>
+          <label for="title">Title</label>
+          <input id="title" name="title" value="<%= message.title %>" maxlength="255" required />
+        </p>
+        <p>
+          <label for="content">Message</label>
+          <textarea id="content" name="content" required><%= message.content %></textarea>
+        </p>
+        <button type="submit">Post message</button>
+      </form>
+    </main>
+  </body>
+</html>

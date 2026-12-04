@@ -7,6 +7,7 @@ const indexRouter = require('./routes/index');
 const signupRouter = require('./routes/signup');
 const loginRouter = require('./routes/login');
 const joinRouter = require('./routes/join');
+const messageRouter = require('./routes/message');
 
 const app = express();
 
@@ -43,6 +44,7 @@ app.use('/', indexRouter);
 app.use('/signup', signupRouter);
 app.use('/login', loginRouter);
 app.use('/join', joinRouter);
+app.use('/messages', messageRouter);
 
 const PORT = process.env.PORT || 3000;
 
