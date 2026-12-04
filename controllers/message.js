@@ -17,7 +17,8 @@ function retreiveIdFromReq(req) {
 // READ
 async function messageListGet(req, res) {
   const messages = await queries.getAllMessages();
-  
+
+  res.set('Cache-Control', 'private, no-store');
   return res.render('index', {
     messages,
   });
@@ -36,6 +37,7 @@ async function messageDetailGet(req, res) {
     return res.status(404).send('Message not found.');
   }
 
+  res.set('Cache-Control', 'private, no-store');
   return res.render('messageDetail', {
     message,
   });
