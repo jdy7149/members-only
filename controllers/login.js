@@ -12,7 +12,22 @@ const loginPost = passport.authenticate('local', {
   failureMessage: 'Incorrect username or password.',
 });
 
+function logoutPost(req, res, next) {
+  if (!req.isAuthenticated()) {
+    return res.redirect(303, '/');
+  }
+
+  req.logout((error) => {
+    if (error) {
+      return next(error);
+    }
+
+    return res.redirect(303, '/');
+  });
+}
+
 module.exports = {
   loginGet,
   loginPost,
+  logoutPost,
 };

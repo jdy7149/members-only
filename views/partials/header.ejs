@@ -14,6 +14,11 @@
       <% } else if (!currentUser.isAdmin) { %>
       <a href="/join/admin">Become an admin</a>
       <% } %>
+      <% if (currentUser) { %>
+      <form method="post" action="/logout">
+        <button class="button button-small" type="submit">Log out</button>
+      </form>
+      <% } %>
     </nav>
   </div>
 </header>
