@@ -1,7 +1,7 @@
 const path = require('node:path');
 const express = require('express');
 const session = require('express-session');
-const passport = require('./utils/passport');
+const passport = require('./middlewares/passport');
 
 const indexRouter = require('./routes/index');
 const signupRouter = require('./routes/signup');
@@ -31,6 +31,12 @@ app.use(
 );
 
 app.use(passport.session());
+
+// Attach currentUser to locals
+app.use((req, res, next) => {
+  res.locals.currentUser = req.user;
+  next();
+});
 
 // Set routers
 app.use('/', indexRouter);
