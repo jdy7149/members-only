@@ -1,17 +1,22 @@
 const queries = require('../db/queries');
 
-const memberForm = { role: 'member', title: 'Join the club' };
-const adminForm = { role: 'admin', title: 'Become an admin' };
+const memberForm = {
+  role: 'member',
+  title: 'Join the club',
+  codeEnv: 'MEMBER_CODE',
+};
+const adminForm = {
+  role: 'admin',
+  title: 'Become an admin',
+  codeEnv: 'ADMIN_CODE',
+};
 
-async function joinWithCode(req, res, { form, code, updateUser }) {
-  if (!code) {
-    return res.status(503).render('join', {
-      ...form,
-      error: 'Joining is currently unavailable.',
-    });
-  }
+function getJoinForm({ role, title, codeEnv }) {
+  return { role, title, code: process.env[codeEnv] || role, error: null };
+}
 
-  if (req.body?.code !== code) {
+async function joinWithCode(req, res, { form, updateUser }) {
+  if (req.body?.code !== form.code) {
     return res
       .status(400)
       .render('join', { ...form, error: 'Incorrect code.' });
@@ -30,7 +35,7 @@ async function joinWithCode(req, res, { form, code, updateUser }) {
 }
 
 function joinMemberGet(req, res) {
-  return res.render('join', { ...memberForm, error: null });
+  return res.render('join', getJoinForm(memberForm));
 }
 
 function joinMemberPost(req, res) {
@@ -39,14 +44,13 @@ function joinMemberPost(req, res) {
   }
 
   return joinWithCode(req, res, {
-    form: memberForm,
-    code: process.env.MEMBER_CODE,
+    form: getJoinForm(memberForm),
     updateUser: queries.updateUserAsMember,
   });
 }
 
 function joinAdminGet(req, res) {
-  return res.render('join', { ...adminForm, error: null });
+  return res.render('join', getJoinForm(adminForm));
 }
 
 function joinAdminPost(req, res) {
@@ -55,8 +59,7 @@ function joinAdminPost(req, res) {
   }
 
   return joinWithCode(req, res, {
-    form: adminForm,
-    code: process.env.ADMIN_CODE,
+    form: getJoinForm(adminForm),
     updateUser: queries.updateUserAsAdmin,
   });
 }

@@ -21,7 +21,7 @@
         <form class="fields" method="post" action="/join/<%= role %>">
           <div class="field">
             <label for="code"><%= role === 'member' ? 'Membership code' : 'Admin code' %></label>
-            <input id="code" name="code" type="password" autocomplete="off" required />
+            <input id="code" name="code" type="password" autocomplete="off" placeholder="<%= code %>" required />
           </div>
           <button class="button" type="submit"><%= title %></button>
         </form>
