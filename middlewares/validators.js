@@ -33,8 +33,8 @@ const validateSignup = [
     .isByteLength({ max: 72 })
     .withMessage('Password must be at most 72 UTF-8 bytes.')
     .bail()
-    .custom((value) => [...value].length >= 15)
-    .withMessage('Password must be at least 15 characters long.')
+    .custom((value) => [...value].length >= 8)
+    .withMessage('Password must be at least 8 characters long.')
     .hide(),
   body('passwordConfirmation')
     .notEmpty()
