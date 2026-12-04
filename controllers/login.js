@@ -1,4 +1,4 @@
-const passport = require('../utils/passport');
+const passport = require('../middlewares/passport');
 
 function loginGet(req, res) {
   res.render('login');

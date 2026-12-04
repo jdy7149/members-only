@@ -1,7 +1,7 @@
 const queries = require('../db/queries');
 const bcrypt = require('bcryptjs');
 const { validationResult, matchedData } = require('express-validator');
-const { validateSignup } = require('../utils/validators');
+const { validateSignup } = require('../middlewares/validators');
 
 function signupGet(req, res) {
   res.render('signup');
