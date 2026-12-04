@@ -1,25 +1,40 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Messages</title>
+    <%- include('partials/head', { pageTitle: 'Message board' }) %>
   </head>
   <body>
-    <main>
-      <h1>Messages</h1>
-      <% if (currentUser) { %>
-      <p><a href="/messages/create">Write a message</a></p>
-      <% } %>
-      <% if (messages.length === 0) { %>
-      <p>No messages yet.</p>
-      <% } else { %>
-      <ul>
-        <% for (const message of messages) { %>
-        <li><a href="/messages/<%= message.id %>"><%= message.title %></a></li>
+    <%- include('partials/header') %>
+    <main class="shell page">
+      <section class="board-intro">
+        <div>
+          <h1>Message board</h1>
+          <p>Anyone can read the board. Club members can see who posted each message and when.</p>
+        </div>
+        <% if (currentUser) { %>
+        <a class="button button-light" href="/messages/create">Write a message</a>
         <% } %>
-      </ul>
-      <% } %>
+      </section>
+
+      <section class="feed" aria-labelledby="feed-title">
+        <h2 id="feed-title">Recent messages</h2>
+        <% if (messages.length === 0) { %>
+        <p class="empty-state">No messages yet.</p>
+        <% } else { %>
+        <ul class="message-list" role="list">
+          <% for (const message of messages) { %>
+          <li class="message-row">
+            <div class="message-summary">
+              <h3><a href="/messages/<%= message.id %>"><%= message.title %></a></h3>
+              <%- include('partials/message-meta', { message }) %>
+              <p class="message-preview"><%= message.content %></p>
+            </div>
+            <%- include('partials/delete-message', { message }) %>
+          </li>
+          <% } %>
+        </ul>
+        <% } %>
+      </section>
     </main>
   </body>
 </html>

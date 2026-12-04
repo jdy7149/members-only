@@ -1,32 +1,28 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Write a message</title>
+    <%- include('partials/head', { pageTitle: 'Write a message' }) %>
   </head>
   <body>
-    <main>
-      <p><a href="/">Back to messages</a></p>
-      <h1>Write a message</h1>
-      <% if (typeof errors !== 'undefined') { %>
-      <ul role="alert">
-        <% for (const error of errors) { %>
-        <li><%= error.msg %></li>
-        <% } %>
-      </ul>
-      <% } %>
-      <form method="post" action="/messages/create">
-        <p>
-          <label for="title">Title</label>
-          <input id="title" name="title" value="<%= message.title %>" maxlength="255" required />
-        </p>
-        <p>
-          <label for="content">Message</label>
-          <textarea id="content" name="content" required><%= message.content %></textarea>
-        </p>
-        <button type="submit">Post message</button>
-      </form>
+    <%- include('partials/header') %>
+    <main class="shell page reading-page">
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to messages</a>
+      <section class="surface form-panel">
+        <h1>Write a message</h1>
+        <p class="supporting-text">Your message will be visible to anyone who visits the board.</p>
+        <%- include('partials/form-errors', { errors: typeof errors === 'undefined' ? [] : errors }) %>
+        <form class="fields" method="post" action="/messages/create">
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" name="title" value="<%= message.title %>" maxlength="255" required />
+          </div>
+          <div class="field">
+            <label for="content">Message</label>
+            <textarea id="content" name="content" rows="8" required><%= message.content %></textarea>
+          </div>
+          <button class="button" type="submit">Post message</button>
+        </form>
+      </section>
     </main>
   </body>
 </html>

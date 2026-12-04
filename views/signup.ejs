@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include('partials/head', { pageTitle: 'Sign up' }) %>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+    <main class="shell page account-page">
+      <section class="surface form-panel">
+        <h1>Create an account</h1>
+        <%- include('partials/form-errors', { errors }) %>
+        <form class="fields" method="post" action="/signup">
+          <div class="field-grid">
+            <div class="field">
+              <label for="firstName">First name</label>
+              <input id="firstName" name="firstName" autocomplete="given-name" value="<%= values.firstName %>" maxlength="100" required />
+            </div>
+            <div class="field">
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" autocomplete="family-name" value="<%= values.lastName %>" maxlength="100" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" autocapitalize="none" value="<%= values.username %>" minlength="4" maxlength="24" pattern="[A-Za-z0-9]+" aria-describedby="username-help" required />
+            <p class="field-help" id="username-help">Use 4 to 24 letters or numbers.</p>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="15" aria-describedby="password-help" required />
+            <p class="field-help" id="password-help">Use at least 15 characters.</p>
+          </div>
+          <div class="field">
+            <label for="passwordConfirmation">Confirm password</label>
+            <input id="passwordConfirmation" name="passwordConfirmation" type="password" autocomplete="new-password" required />
+          </div>
+          <button class="button" type="submit">Create account</button>
+        </form>
+        <p class="form-footnote">Already have an account? <a href="/login">Log in</a></p>
+      </section>
+    </main>
+  </body>
+</html>

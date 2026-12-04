@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Clubhouse
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Messages</a>
+      <% if (!currentUser) { %>
+      <a href="/login">Log in</a>
+      <a class="button button-small" href="/signup">Sign up</a>
+      <% } else if (!currentUser.isMember) { %>
+      <a href="/join/member">Join the club</a>
+      <% } else if (!currentUser.isAdmin) { %>
+      <a href="/join/admin">Become an admin</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

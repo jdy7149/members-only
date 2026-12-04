@@ -1,21 +1,31 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title><%= title %></title>
+    <%- include('partials/head', { pageTitle: title }) %>
   </head>
   <body>
-    <main>
-      <h1><%= title %></h1>
-      <% if (error) { %>
-      <p role="alert"><%= error %></p>
-      <% } %>
-      <form method="post" action="/join/<%= role %>">
-        <label for="code">Join code</label>
-        <input id="code" name="code" type="password" autocomplete="off" required />
-        <button type="submit">Submit</button>
-      </form>
+    <%- include('partials/header') %>
+    <main class="shell page account-page">
+      <section class="surface form-panel">
+        <h1><%= title %></h1>
+        <p class="supporting-text">
+          <% if (role === 'member') { %>
+          Enter the membership code to see message authors and posting dates.
+          <% } else { %>
+          Enter the admin code to get permission to delete messages.
+          <% } %>
+        </p>
+        <% if (error) { %>
+        <p class="form-errors" role="alert"><%= error %></p>
+        <% } %>
+        <form class="fields" method="post" action="/join/<%= role %>">
+          <div class="field">
+            <label for="code"><%= role === 'member' ? 'Membership code' : 'Admin code' %></label>
+            <input id="code" name="code" type="password" autocomplete="off" required />
+          </div>
+          <button class="button" type="submit"><%= title %></button>
+        </form>
+      </section>
     </main>
   </body>
 </html>

@@ -1,20 +1,18 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title><%= message.title %></title>
+    <%- include('partials/head', { pageTitle: message.title }) %>
   </head>
   <body>
-    <main>
-      <p><a href="/">Back to messages</a></p>
-      <h1><%= message.title %></h1>
-      <p><%= message.content %></p>
-      <% if (currentUser?.isAdmin) { %>
-      <form method="post" action="/messages/<%= message.id %>/delete">
-        <button type="submit">Delete message</button>
-      </form>
-      <% } %>
+    <%- include('partials/header') %>
+    <main class="shell page reading-page">
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to messages</a>
+      <article class="surface message-detail">
+        <h1><%= message.title %></h1>
+        <%- include('partials/message-meta', { message }) %>
+        <p class="message-body"><%= message.content %></p>
+        <%- include('partials/delete-message', { message }) %>
+      </article>
     </main>
   </body>
 </html>

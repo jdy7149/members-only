@@ -1,0 +1,8 @@
+<% if (currentUser?.isMember) { %>
+<p class="message-meta">
+  <span>By <%= message.firstName %> <%= message.lastName %></span>
+  <time datetime="<%= message.createdAt.toISOString().slice(0, 10) %>">
+    <%= message.createdAt.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' }) %>
+  </time>
+</p>
+<% } %>

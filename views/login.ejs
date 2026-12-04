@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include('partials/head', { pageTitle: 'Log in' }) %>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+    <main class="shell page account-page">
+      <section class="surface form-panel">
+        <h1>Log in</h1>
+        <% if (error) { %>
+        <p class="form-errors" role="alert"><%= error %></p>
+        <% } %>
+        <form class="fields" method="post" action="/login">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" autocapitalize="none" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button class="button" type="submit">Log in</button>
+        </form>
+        <p class="form-footnote">New to the Clubhouse? <a href="/signup">Sign up</a></p>
+      </section>
+    </main>
+  </body>
+</html>
